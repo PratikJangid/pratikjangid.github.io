@@ -1,0 +1,7 @@
+const menu=document.querySelector('.menu-button');
+const nav=document.getElementById('nav');
+function closeMenu(){if(!menu||!nav)return;nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');}
+if(menu&&nav){menu.addEventListener('click',()=>{const isOpen=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(isOpen));menu.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});}
+const copyButton=document.querySelector('.copy-email');
+if(copyButton){copyButton.addEventListener('click',async()=>{const status=document.querySelector('.copy-status');const address='pratikjangid72@gmail.com';try{await navigator.clipboard.writeText(address);status.textContent='Email copied.';}catch{const area=document.createElement('textarea');area.value=address;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy');}catch{}area.remove();status.textContent=ok?'Email copied.':'Copy this address: '+address;}});}
+const printButton=document.querySelector('.print-resume');if(printButton)printButton.addEventListener('click',()=>window.print());
